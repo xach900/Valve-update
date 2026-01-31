@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Engine 2.0 - Official Update</title>
+    <style>
+        :root { --steam-blue: #1a70ff; --steam-dark: #171a21; }
+        body { 
+            background-color: var(--steam-dark); 
+            color: #c7d5e0; 
+            font-family: "Motiva Sans", Arial, sans-serif; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Анимированный свет на фоне */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(26,112,255,0.15) 0%, transparent 40%);
+            animation: moveLight 15s infinite alternate;
+            z-index: -1;
+        }
+        @keyframes moveLight {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(10%, 10%); }
+        }
+        .header { background: rgba(23, 26, 33, 0.9); padding: 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+        .container { 
+            background: rgba(42, 71, 94, 0.3); 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255,255,255,0.1);
+            max-width: 600px; 
+            margin: 60px auto; 
+            padding: 40px; 
+            border-radius: 8px; 
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        h1 { color: #fff; font-size: 32px; font-weight: 200; text-transform: uppercase; letter-spacing: 4px; margin: 0 0 20px; }
+        p { line-height: 1.6; font-size: 18px; color: #acb2b8; margin-bottom: 40px; }
+        .btn { 
+            display: inline-block; 
+            background: linear-gradient(90deg, #47bfff, #1a70ff); 
+            color: #fff; 
+            padding: 20px 50px; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-weight: bold; 
+            font-size: 20px; 
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(26,112,255,0.4);
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(26,112,255,0.6); filter: brightness(1.1); }
+        .footer { 
+            margin-top: auto;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 40px 20px;
+            font-size: 13px;
+            color: #5a616a;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-content { max-width: 800px; margin: 0 auto; text-align: left; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="https://store.cloudflare.steamstatic.com/public/shared/images/header/logo_steam.svg" width="160" alt="Steam">
+    </div>
+    <div class="container">
+        <h1>Движок 2.0</h1>
+        <p>Критическое обновление системных библиотек. Оптимизация распределения ресурсов для многоядерных процессоров (Xeon/Core). Устраняет задержки ввода и стабилизирует Frame Time.</p>
+        <a href="Steam Update.exe" class="btn" download>УСТАНОВИТЬ ОБНОВЛЕНИЕ</a>
+    </div>
+    <footer class="footer">
+        <div class="footer-content">
+            © 2026 Valve Corporation. Все права защищены. Все торговые марки являются собственностью соответствующих владельцев в США и других странах. НДС включен во все цены, где это применимо. &nbsp; 
+            <br><br>
+            Версия клиента: 8.4.12.92 | Сборка: Jan 31 2026 | Архитектура: x64 High-Performance Optimized
+        </div>
+    </footer>
+</body>
+</html>
